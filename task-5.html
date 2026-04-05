@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Professional Blog</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+    <div id="loginPage" class="login-wrapper">
+        <div class="login-box">
+           <h1>Login</h1>
+           <input type="text" id="username" placeholder="Enter username">
+           <input type="password" id="password" placeholder="Enter password">
+           <button class="primary-btn" onclick="login()">Submit</button>
+           <br><br>
+           <a href="#" onclick="showRegister()">Register</a>
+        </div>
+    </div>
+    <div id="registerPage" class="login-wrapper" style="display:none;">
+        <div class="login-box">
+           <h1>Register</h1>
+           <input type="text" id="registerUsername" placeholder="Create username">
+           <input type="password" id="registerPassword" placeholder="Create password">
+           <button class="primary-btn" onclick="registerUser()">Register</button>
+           <br><br>
+           <a href="#" onclick="showLogin()">Back to Login</a>
+        </div>
+    </div>
+    <div id="blogPage">
+        <div class="navbar">
+            <button class="danger-btn" onclick="openModal()">Create Post</button>
+            <h2>📝 Professional Blog</h2>
+            <div>
+            <button class="success-btn" id="adminBtn">👤 Admin</button>
+            <button class="danger-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+    <div class="container">
+        <div class="slider-section">
+            <h2>🌟 Featured Posts</h2>
+            <div class="slider-container" id="sliderContainer"></div>
+        </div>
+        <div class="main-section">
+            <select onchange="filterPosts(this.value)">
+                <option value="All">Filter by Category</option>
+                <option value="Travel">Travel</option>
+                <option value="Health">Health</option>
+                <option value="Tech">Tech</option>
+            </select>
+            <div class="row" id="blogContainer"></div>
+        </div>
+    </div>
+</div>
+<div id="postModal" class="modal">
+    <div class="modal-content">
+        <h2>Create New Post</h2>
+        <input type="text" id="title" placeholder="Post Title">
+        <input type="text" id="category" placeholder="Category">
+        <input type="text" id="image" placeholder="Image URL">
+        <textarea id="description" rows="5" placeholder="Write post content..."></textarea>
+        <button class="primary-btn" onclick="publishPost()">Publish</button>
+        <button class="danger-btn" onclick="closeModal()">Cancel</button>
+    </div>
+</div>
+<div id="viewPostModal" class="modal">
+    <div class="modal-content">
+        <img id="viewImage" style="width:100%;height:250px;object-fit:cover;border-radius:10px;">
+        <h2 id="viewTitle" style="margin-top:15px;"></h2>
+        <p><b>Category:</b> <span id="viewCategory"></span></p>
+        <p><b>Author:</b> <span id="viewAuthor"></span></p>
+        <p id="viewDescription" style="margin-top:10px;"></p>
+        <button class="danger-btn" onclick="closeViewPost()">Close</button>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
